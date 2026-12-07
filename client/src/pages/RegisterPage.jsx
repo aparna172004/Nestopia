@@ -1,8 +1,8 @@
+
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { GoogleLogin } from '@react-oauth/google';
-import { Navigate } from 'react-router-dom';
 
 import { useAuth } from '../../hooks';
 
@@ -12,6 +12,7 @@ const RegisterPage = () => {
     email: '',
     password: '',
   });
+
   const [redirect, setRedirect] = useState(false);
   const auth = useAuth();
 
@@ -24,6 +25,7 @@ const RegisterPage = () => {
     e.preventDefault();
 
     const response = await auth.register(formData);
+
     if (response.success) {
       toast.success(response.message);
       setRedirect(true);
@@ -34,6 +36,7 @@ const RegisterPage = () => {
 
   const handleGoogleLogin = async (credential) => {
     const response = await auth.googleLogin(credential);
+
     if (response.success) {
       toast.success(response.message);
       setRedirect(true);
@@ -47,42 +50,95 @@ const RegisterPage = () => {
   }
 
   return (
-    <div className="mt-4 flex grow items-center justify-around p-4 md:p-0">
-      <div className="mb-40">
-        <h1 className="mb-4 text-center text-4xl">Register</h1>
-        <form className="mx-auto max-w-md" onSubmit={handleFormSubmit}>
-          <input
-            name="name"
-            type="text"
-            placeholder="John Doe"
-            value={formData.name}
-            onChange={handleFormData}
-          />
-          <input
-            name="email"
-            type="email"
-            placeholder="your@email.com"
-            value={formData.email}
-            onChange={handleFormData}
-          />
-          <input
-            name="password"
-            type="password"
-            placeholder="password"
-            value={formData.password}
-            onChange={handleFormData}
-          />
-          <button className="primary my-2">Register</button>
-        </form>
+    <div className="min-h-[80vh] flex items-center justify-center bg-[#F7F5EF] px-4 py-10">
 
-        <div className="mb-4 flex w-full items-center gap-4">
-          <div className="h-0 w-1/2 border-[1px]"></div>
-          <p className="small -mt-1">or</p>
-          <div className="h-0 w-1/2 border-[1px]"></div>
+      <div className="w-full max-w-md rounded-2xl border border-[#E8E0D0] bg-white p-6 shadow-lg sm:p-9">
+
+        {/* Heading */}
+        <div className="mb-7 text-center">
+          <h1 className="text-3xl font-bold text-[#164B36]">
+            Create Your Account
+          </h1>
+
+          <p className="mt-2 text-sm text-gray-500">
+            Join Nestopia and find your perfect stay.
+          </p>
         </div>
 
-        {/* Google login button */}
-        <div className="flex h-[50px] justify-center">
+        {/* Registration Form */}
+        <form onSubmit={handleFormSubmit} className="space-y-4">
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-[#164B36]">
+              Full Name
+            </label>
+
+            <input
+              name="name"
+              type="text"
+              placeholder="Enter your full name"
+              value={formData.name}
+              onChange={handleFormData}
+              required
+              className="w-full rounded-xl border border-[#DED8C9] bg-[#FDFCF9] px-4 py-3 outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-[#164B36]">
+              Email Address
+            </label>
+
+            <input
+              name="email"
+              type="email"
+              placeholder="your@email.com"
+              value={formData.email}
+              onChange={handleFormData}
+              required
+              className="w-full rounded-xl border border-[#DED8C9] bg-[#FDFCF9] px-4 py-3 outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm font-medium text-[#164B36]">
+              Password
+            </label>
+
+            <input
+              name="password"
+              type="password"
+              placeholder="Create a password"
+              value={formData.password}
+              onChange={handleFormData}
+              required
+              className="w-full rounded-xl border border-[#DED8C9] bg-[#FDFCF9] px-4 py-3 outline-none transition focus:border-[#164B36] focus:ring-2 focus:ring-[#164B36]/10"
+            />
+          </div>
+
+          {/* Register Button */}
+          <button
+            type="submit"
+            className="my-2 w-full rounded-xl bg-[#164B36] px-4 py-3 font-semibold text-white shadow-md transition duration-200 hover:bg-[#0D3025] hover:shadow-lg active:scale-[0.98]"
+          >
+            Create Account
+          </button>
+
+        </form>
+
+        {/* Divider */}
+        <div className="my-6 flex items-center gap-4">
+          <div className="h-px flex-1 bg-[#E8E0D0]"></div>
+
+          <span className="text-sm font-medium text-gray-400">
+            OR
+          </span>
+
+          <div className="h-px flex-1 bg-[#E8E0D0]"></div>
+        </div>
+
+        {/* Google Login */}
+        <div className="flex justify-center">
           <GoogleLogin
             onSuccess={(credentialResponse) => {
               handleGoogleLogin(credentialResponse.credential);
@@ -91,16 +147,29 @@ const RegisterPage = () => {
               console.log('Login Failed');
             }}
             text="continue_with"
-            width="350"
+            width="320"
           />
         </div>
 
-        <div className="py-2 text-center text-gray-500">
-          Already a member?
-          <Link className="text-black underline" to={'/login'}>
+        {/* Login Link */}
+        <div className="mt-7 text-center text-sm text-gray-500">
+          Already have an account?{' '}
+
+          <Link
+            className="font-semibold text-[#164B36] underline decoration-[#D6BC83] underline-offset-4 transition hover:text-[#0D3025]"
+            to="/login"
+          >
             Login
           </Link>
         </div>
+
+        {/* Brand Footer */}
+        <div className="mt-6 border-t border-[#E8E0D0] pt-5 text-center">
+          <span className="text-xs font-medium tracking-widest text-[#A17C43]">
+            NESTOPIA · FIND YOUR PLACE, FEEL AT HOME
+          </span>
+        </div>
+
       </div>
     </div>
   );
