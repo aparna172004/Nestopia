@@ -1,0 +1,162 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Main website colours - Ivory */
+    --background: 40 33% 97%;
+    --foreground: 150 20% 13%;
+
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 150 20% 13%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 20% 13%;
+
+    /* Emerald Green */
+    --primary: 160 54% 16%;
+    --primary-foreground: 40 33% 97%;
+
+    /* Soft Ivory */
+    --secondary: 40 30% 93%;
+    --secondary-foreground: 150 20% 16%;
+
+    /* Muted colours */
+    --muted: 40 25% 94%;
+    --muted-foreground: 150 8% 42%;
+
+    /* Champagne Gold */
+    --accent: 40 48% 68%;
+    --accent-foreground: 160 54% 16%;
+
+    /* Error */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 40 18% 86%;
+    --input: 40 18% 86%;
+    --ring: 160 54% 16%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  ::selection {
+    background: #d6bc83;
+    color: #0d3025;
+  }
+}
+
+/* Form inputs */
+input[type='text'],
+input[type='password'],
+input[type='email'],
+input[type='number'],
+input[type='tel'],
+textarea {
+  @apply my-2 w-full rounded-[10px] border bg-white px-3 py-2;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input focus */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #164b36;
+  box-shadow: 0 0 0 2px rgba(22, 75, 54, 0.12);
+}
+
+textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Primary buttons */
+button.primary {
+  @apply w-full rounded-[10px] bg-primary p-2 text-primary-foreground;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+button.primary:hover {
+  opacity: 0.9;
+}
+
+/* Social buttons */
+button.social {
+  @apply w-full rounded-[10px] border border-border bg-white p-2 font-semibold text-foreground;
+  transition: background-color 0.2s ease;
+}
+
+button.social:hover {
+  @apply bg-secondary;
+}
+
+/* Responsive cards */
+.card {
+  width: min(100%, 327px);
+  height: 410px;
+}
+
+@media (min-width: 640px) {
+  .card {
+    width: min(100%, 435px);
+    height: 500px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    width: min(100%, 350px);
+    height: 400px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card {
+    width: min(100%, 330px);
+    height: 400px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .card {
+    width: min(100%, 300px);
+    height: 350px;
+  }
+}
